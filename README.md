@@ -1,6 +1,7 @@
 # Non Euclidean Worlds Engine
 
-A cross-platform, non-Euclidean rendering engine written in C++ using OpenGL.
+A cross-platform, non-Euclidean rendering engine using OpenGL.
+The runnable engine is the C++ tree in `cpp/`. The Odin rewrite lives in `odin/` and is not built yet.
 The engine was originally written by CodeParade.
 Check out his original video on the renderer at [this link][1].
 
@@ -29,10 +30,10 @@ sudo apt install build-essential cmake libgl1-mesa-dev libglfw3-dev libglew-dev
 ## Build & run
 
 ```bash
-cmake -S . -B build -DCMAKE_CXX_COMPILER=g++
-cmake --build build
+cmake -S cpp -B build/cpp -DCMAKE_CXX_COMPILER=g++
+cmake --build build/cpp
 # Working directory must be the repo root so assets/ resolves:
-./build/non-euclidean
+./build/cpp/non-euclidean
 ```
 
 Or with just:

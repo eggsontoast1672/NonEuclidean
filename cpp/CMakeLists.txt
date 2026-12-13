@@ -34,9 +34,11 @@ target_link_libraries(non-euclidean PRIVATE
   glfw
 )
 
-# Resolve assets/models, assets/shaders, assets/textures relative to the repo root.
-set_property(TARGET non-euclidean PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+# Assets live at the repository root, one directory above this source tree.
+# The executable opens assets/ relative to the process working directory.
+get_filename_component(REPO_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+set_property(TARGET non-euclidean PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${REPO_ROOT}")
 
 # Convenience: copy a run script hint into the build tree (optional no-op marker).
 file(WRITE "${CMAKE_BINARY_DIR}/WORKING_DIRECTORY.txt"
-  "Run non-euclidean with cwd=${CMAKE_SOURCE_DIR}\n")
+  "Run non-euclidean with cwd=${REPO_ROOT}\n")
