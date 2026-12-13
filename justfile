@@ -1,7 +1,10 @@
 default: build-odin
 
 build:
-  cmake -S cpp -B build/cpp -DCMAKE_CXX_COMPILER=g++
+  cmake -S cpp -B build/cpp -DCMAKE_CXX_COMPILER=g++ -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+  # I would rather just do this than configure my language server to search in a different
+  # directory...
+  ln -s {{justfile_directory()}}/build/cpp/compile_commands.json {{justfile_directory()}}/build
   cmake --build build/cpp
 
 run: build

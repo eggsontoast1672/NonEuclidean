@@ -1,7 +1,7 @@
 package main
 
-import "core:fmt"
+import "engine"
 
 main :: proc() {
-	fmt.println("Hellope!")
+	engine.run()
 }
