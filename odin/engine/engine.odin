@@ -46,5 +46,8 @@ run :: proc() {
 		glfw.PollEvents()
 		gl.Clear(gl.COLOR_BUFFER_BIT)
 		glfw.SwapBuffers(state.window)
+
+		// Don't forget to clean up!
+		free_all(context.temp_allocator)
 	}
 }
